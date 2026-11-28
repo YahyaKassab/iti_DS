@@ -3,13 +3,15 @@
 #include <string>
 using namespace std;
 
+template <typename T>
 class MyVector
 {
 private:
-    int* arr;
+    T* arr;
     int size;
     int capacity;
 
+    // Double the capacity
     void expand()
     {
         int newCapacity;
@@ -19,20 +21,24 @@ private:
         else
             newCapacity = capacity * 2;
 
-        int* newArr = new int[newCapacity];
+        T* newArr = new T[newCapacity];
 
+        // Copy old elements
         for (int i = 0; i < size; i++)
         {
             newArr[i] = arr[i];
         }
 
+        // Delete old array
         delete[] arr;
 
+        // Point to new array
         arr = newArr;
         capacity = newCapacity;
     }
 
 public:
+
     // Constructor
     MyVector()
     {
@@ -47,20 +53,20 @@ public:
         delete[] arr;
     }
 
-    // Return current size
-    int getSize()
+    // Get size
+    int getSize() const
     {
         return size;
     }
 
-    // Return current capacity
-    int getCapacity()
+    // Get capacity
+    int getCapacity() const
     {
         return capacity;
     }
 
-    // Access elements using indexing
-    int& operator[](int index)
+    // Access elements using []
+    T& operator[](int index)
     {
         if (index < 0 || index >= size)
         {
@@ -71,8 +77,8 @@ public:
         return arr[index];
     }
 
-    // Add an element
-    void push_back(int value)
+    // Add element
+    void push_back(const T& value)
     {
         if (size == capacity)
         {
@@ -99,7 +105,7 @@ public:
     }
 
     // Display elements
-    void display()
+    void display() const
     {
         for (int i = 0; i < size; i++)
         {
@@ -110,45 +116,96 @@ public:
     }
 };
 
+
+// Customer class for testing
+class Customer
+{
+public:
+    string name;
+    int age;
+
+    Customer()
+    {
+        name = "";
+        age = 0;
+    }
+
+    Customer(string n, int a)
+    {
+        name = n;
+        age = a;
+    }
+};
+
+
+// Main function
 int main()
 {
-    MyVector v;
+    // Test with int
+    cout << "INTEGER VECTOR" << endl;
 
-    v.push_back(10);
-    v.push_back(20);
+    MyVector<int> numbers;
 
-    cout << "Size: " << v.getSize() << endl;
-    cout << "Capacity: " << v.getCapacity() << endl;
+    numbers.push_back(10);
+    numbers.push_back(20);
+    numbers.push_back(30);
+    numbers.push_back(40);
+    numbers.push_back(50);
 
-    v.push_back(30);
+    numbers.display();
 
-    cout << "After expansion:" << endl;
-    cout << "Size: " << v.getSize() << endl;
-    cout << "Capacity: " << v.getCapacity() << endl;
+    cout << "Size: " << numbers.getSize() << endl;
+    cout << "Capacity: " << numbers.getCapacity() << endl;
 
-    v.push_back(40);
-    v.push_back(50);
+    numbers[0] = 100;
 
-    v.display();
+    cout << "After modifying first element: ";
+    numbers.display();
 
-    // Modify an element
-    v[0] = 100;
+    numbers.pop_back();
 
-    cout << "After modifying index 0:" << endl;
-    v.display();
+    cout << "After pop_back: ";
+    numbers.display();
 
-    // Remove last element
-    v.pop_back();
 
-    cout << "After pop_back:" << endl;
-    v.display();
+    // Test with double
+    cout << "\nDOUBLE VECTOR" << endl;
 
-    // Clear elements
-    v.clear();
+    MyVector<double> prices;
 
-    cout << "After clear:" << endl;
-    cout << "Size: " << v.getSize() << endl;
-    cout << "Capacity: " << v.getCapacity() << endl;
+    prices.push_back(10.5);
+    prices.push_back(20.75);
+    prices.push_back(30.25);
+
+    prices.display();
+
+
+    // Test with Customer
+    cout << "\nCUSTOMER VECTOR" << endl;
+
+    MyVector<Customer> customers;
+
+    customers.push_back(Customer("Ahmed", 20));
+    customers.push_back(Customer("Omar", 22));
+    customers.push_back(Customer("Ali", 25));
+
+    for (int i = 0; i < customers.getSize(); i++)
+    {
+        cout << customers[i].name << " "
+             << customers[i].age << endl;
+    }
+
+
+    // Test clear
+    cout << "\nCLEAR TEST" << endl;
+
+    numbers.clear();
+
+    cout << "Size after clear: "
+         << numbers.getSize() << endl;
+
+    cout << "Capacity after clear: "
+         << numbers.getCapacity() << endl;
 
     return 0;
 }
