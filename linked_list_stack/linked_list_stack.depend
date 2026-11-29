@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1795952221 source:/home/yaya/Documents/DS/linked_list_stack/main.cpp
+	<iostream>
+	<cassert>
+

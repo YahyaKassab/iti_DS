@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1795953119 source:/home/yaya/Documents/DS/factorial_stack/main.cpp
+	<iostream>
+	<cassert>
+
